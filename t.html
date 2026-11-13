@@ -122,9 +122,11 @@ flex-wrap:wrap;
 flex:1;
 text-align:center;
 padding:10px;
+border:none;
 border-radius:10px;
 text-decoration:none;
 font-weight:600;
+font-size:14px;
 cursor:pointer;
 }
 
@@ -155,7 +157,7 @@ font-weight:bold;
 
 <header>
 
-<img src="https://jwilsoncruz.github.io/gopollosrhosse/logo.png" class="logo">
+<img src="https://jwilsoncruz.github.io/gopollosrhosse/logo.png" class="logo" alt="Logo">
 
 <h1>Portal de Aplicaciones</h1>
 
@@ -163,9 +165,7 @@ font-weight:bold;
 Wilson Cruz · Consultor de Marketing Digital y Desarrollo Web
 </div>
 
-<div class="counter">
-Total de aplicaciones: 27
-</div>
+<div class="counter" id="counter"></div>
 
 </header>
 
@@ -181,77 +181,125 @@ Total de aplicaciones: 27
 
 <script>
 
+const B = "https://jwilsoncruz.github.io/";
+const G = B + "gopollosrhosse/";
+
 const data = [
 
 {
 cat:"🍗 Go Pollos Rhosse",
 items:[
-["Inicio","🏠","Página principal","https://jwilsoncruz.github.io/gopollosrhosse/index.html"],
-["Reservas","📅","Sistema de reservas","https://jwilsoncruz.github.io/gopollosrhosse/Reservas.html"],
-["Cocina","👨‍🍳","Panel de cocina","https://jwilsoncruz.github.io/gopollosrhosse/cocina.html"],
-["Botones Cocina","🎛️","Botones físicos","https://jwilsoncruz.github.io/gopollosrhosse/cocinabotonesfisicos.html"],
-["Comandas","📝","Gestión de comandas","https://jwilsoncruz.github.io/gopollosrhosse/comandas.html"],
-["Control","📊","Panel de control","https://jwilsoncruz.github.io/gopollosrhosse/control.html"],
-["Cumples","🎂","Cumpleaños","https://jwilsoncruz.github.io/gopollosrhosse/cumples.html"],
-["Invitación","💌","Invitación digital","https://jwilsoncruz.github.io/gopollosrhosse/invitacion.html"],
-["Pantalla","📺","Pantalla pedidos","https://jwilsoncruz.github.io/gopollosrhosse/pantalla.html"],
-["Pantalla 2","🖥️","Pantalla secundaria","https://jwilsoncruz.github.io/gopollosrhosse/pantalla2.html"],
-["Pedidos","🛒","Sistema pedidos","https://jwilsoncruz.github.io/gopollosrhosse/pedidos.html"],
-["Pollos GV2","🍗","Versión GV2","https://jwilsoncruz.github.io/gopollosrhosse/pollosGv2.html"],
-["Pronósticos","📈","Pronósticos de venta","https://jwilsoncruz.github.io/gopollosrhosse/pronosticos.html"],
-["Radio","🎵","Radio YouTube","https://jwilsoncruz.github.io/gopollosrhosse/radio_youtube_ok.html"],
-["Stock","📦","Control de stock","https://jwilsoncruz.github.io/gopollosrhosse/stockcomandas.html"],
-["Web Pro","🌐","Sitio profesional","https://jwilsoncruz.github.io/gopollosrhosse/webpro.html"]
+["Inicio","🏠","Página web de Go Pollos Rhosse - Pollos a la Leña",G+"index.html"],
+["Reservas","📅","Sistema de reservas",G+"Reservas.html"],
+["Cocina","👨‍🍳","Panel de cocina",G+"cocina.html"],
+["Botones Cocina","🎛️","Botones físicos",G+"cocinabotonesfisicos.html"],
+["Comandas","📝","Gestión de comandas",G+"comandas.html"],
+["Control","📊","Panel de control",G+"control.html"],
+["Cumples","🎂","Cumpleaños",G+"cumples.html"],
+["Invitación","💌","Invitación digital",G+"invitacion.html"],
+["Pantalla","📺","Pantalla pedidos",G+"pantalla.html"],
+["Pantalla 2","🖥️","Pantalla secundaria",G+"pantalla2.html"],
+["Pedidos","🛒","Sistema pedidos",G+"pedidos.html"],
+["Pollos GV2","🍗","Versión GV2",G+"pollosGv2.html"],
+["Pronósticos","📈","Pronósticos de venta",G+"pronosticos.html"],
+["Radio","🎵","Radio YouTube",G+"radio_youtube_ok.html"],
+["Stock","📦","Control de stock",G+"stockcomandas.html"],
+["Web Pro","🌐","Sitio profesional",G+"webpro.html"]
 ]
 },
 
 {
 cat:"📶 WiFi Marketing",
 items:[
-["WiFi","📶","Portal WiFi","https://jwilsoncruz.github.io/gopollosrhosse/wifi.html"],
-["WiFi Premium","🚀","Portal Premium","https://jwilsoncruz.github.io/gopollosrhosse/wifipremium.html"],
-["WiFi Pro","⭐","Portal Pro","https://jwilsoncruz.github.io/gopollosrhosse/wifipro.html"],
-["Demo Fidelización","🎯","Captura de clientes","https://jwilsoncruz.github.io/DemoWifiFidelizacion"],
-["WiFi General","📡","Proyecto WiFi","https://jwilsoncruz.github.io/wifi"]
+["WiFi","📶","Portal WiFi",G+"wifi.html"],
+["WiFi Premium","🚀","Portal Premium",G+"wifipremium.html"],
+["WiFi Pro","⭐","Portal Pro",G+"wifipro.html"],
+["Pre-WiFi Gratis","📝","Formulario prewifi gratis",B+"wifi"],
+["Demo Fidelización WiFi","🎯","Demo de web de fidelización con tu WiFi",B+"DemoWifiFidelizacion"]
 ]
 },
 
 {
 cat:"📈 SEO y Captación",
 items:[
-["Pollo Cerca","📍","SEO Local","https://jwilsoncruz.github.io/gopollosrhosse/pollo-cerca.html"],
-["Delivery Trinidad","🛵","SEO Delivery","https://jwilsoncruz.github.io/gopollosrhosse/delivery-trinidad.html"]
+["Pollo Cerca","📍","SEO Local",G+"pollo-cerca.html"],
+["Delivery Trinidad","🛵","SEO Delivery",G+"delivery-trinidad.html"]
 ]
 },
 
 {
-cat:"🎁 Promociones",
+cat:"🎁 Promociones y Lanzamientos",
 items:[
-["Promo Go Pollos","🎉","Promociones","https://jwilsoncruz.github.io/promo-go-pollos"]
+["Promo Go Pollos","🎉","Promociones",B+"promo-go-pollos"],
+["Hard Launch","🚀","Lanzamientos de apps, presentación y cuenta regresiva",B+"HardLaunch"],
+["Lanzamiento","🎊","Pantalla de lanzamiento, sorteo y presentación",B+"Lanzamiento"]
 ]
 },
 
 {
-cat:"🚕 Otros Proyectos",
+cat:"🎉 Eventos y Fiestas",
 items:[
-["Memorial QR","🪦","Memorial digital","https://jwilsoncruz.github.io/memorial-qr"],
-["Stylos Smith","✂️","Proyecto Stylos Smith","https://jwilsoncruz.github.io/Stylos-Smith-Study"],
-["Ferretería","🔩","Demo ferretería","https://jwilsoncruz.github.io/webferreteria"],
-["MiTaxi","🚕","Homenaje","https://jwilsoncruz.github.io/gopollosrhosse/homenaje.html?e=servicio#pantalla"],
-["HomeCam","🎬","Proyecto multimedia","https://vdo.ninja/?view=gopollosrhosse&password=clave2026&cleanoutput&autostart"]
+["Foto Espejo","🪞","Foto espejo para fiestas",B+"fotoespejo"],
+["Foto Mosaico","🧩","Foto mosaico para fiestas y presentación de 15añeras",B+"FotoMosaico"],
+["Sobre Invitación","✉️","Invitación con foto y confirmación por WhatsApp",B+"SobreInvitacion"],
+["Tickets QR","🎟️","Eventos con QR: boletos, ventas, foto, logo y zonas",B+"ticketsqr"],
+["Noche de Talentos","🎤","Show de noche de talentos y más",B+"nt"],
+["Entrevistas","🗓️","Entrevistas de barrio/estaca con pantalla de espera",B+"Entrevistas"],
+["Despedida","🕊️","Mensajes en funerales",B+"Despedida"]
+]
+},
+
+{
+cat:"🎯 Fidelización y Negocios",
+items:[
+["Cliente Fiel","💎","Fidelización de clientes con QR",B+"ClienteFiel"],
+["Pasanaco","💰","Pasanaco: cobros y control de pagos",B+"Pasanaco"],
+["Memorial QR","🪦","Memorial digital",B+"memorial-qr"],
+["Stylos Smith","✂️","Salón de Belleza",B+"Stylos-Smith-Study"],
+["Ferretería","🔩","Demo ferretería",B+"webferreteria"]
+]
+},
+
+{
+cat:"📺 Radio, TV y Deportes",
+items:[
+["Trinity Radio","📻","Radio por internet potenciado por Caster.fm y diseñado por Jedis Web Solutions",B+"TrinityRadio"],
+["Marcador Soccer","⚽","Gráficos de marcador de fútbol soccer",B+"MarcadorSoccer"],
+["Gráficos TV Pro","📡","Gráficos profesionales para TV y transmisiones",B+"GraficosTvPro"],
+["Movie Narco Héroe","🎬","Proyecto de película",B+"MovieNarcoHeroe"]
+]
+},
+
+{
+cat:"🚕 Transporte",
+items:[
+["Mi Taxi","🚕","Mi Taxi app",B+"MiTaxi"],
+["Soy MotoTaxi","🛵","Mototaxi y delivery Custodio",B+"SoyMotoTaxi"],
+["Homenaje Mi Taxi","🏆","Homenaje al servicio",G+"homenaje.html?e=servicio#pantalla"]
+]
+},
+
+{
+cat:"🛠️ Herramientas",
+items:[
+["Creador de Calendarios","🗓️","Calendarios A4, A5, A3 y de bolsillo personalizables con logo, foto y fondo",B+"CreadorCalendarios"],
+["HomeCam","📹","Proyecto multimedia","https://vdo.ninja/?view=gopollosrhosse&password=clave2026&cleanoutput&autostart"]
 ]
 }
 
 ];
 
+document.getElementById("counter").textContent =
+"Total de aplicaciones: " + data.reduce((n,s)=>n+s.items.length,0);
+
 function copyLink(url){
-navigator.clipboard.writeText(url);
-alert("Enlace copiado");
+navigator.clipboard.writeText(url).then(()=>alert("Enlace copiado"));
 }
 
 function render(filter=""){
 const content=document.getElementById("content");
 content.innerHTML="";
+const f=filter.toLowerCase();
 
 data.forEach(section=>{
 
@@ -260,8 +308,9 @@ let html="";
 section.items.forEach(item=>{
 
 if(
-item[0].toLowerCase().includes(filter.toLowerCase()) ||
-item[2].toLowerCase().includes(filter.toLowerCase())
+item[0].toLowerCase().includes(f) ||
+item[2].toLowerCase().includes(f) ||
+section.cat.toLowerCase().includes(f)
 ){
 
 html+=`
@@ -270,7 +319,7 @@ html+=`
 <h3>${item[0]}</h3>
 <p>${item[2]}</p>
 <div class="buttons">
-<a class="btn open" target="_blank" href="${item[3]}">Abrir</a>
+<a class="btn open" target="_blank" rel="noopener" href="${item[3]}">Abrir</a>
 <button class="btn copy" onclick="copyLink('${item[3]}')">Copiar</button>
 </div>
 </div>`;
